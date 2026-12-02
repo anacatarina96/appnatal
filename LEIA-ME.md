@@ -26,7 +26,7 @@ Funciona em iPhone, Android e Windows como app instalável (PWA), alojada no Git
 3. **Ligar a app:** em **Project Settings → API**, copia o **Project URL** e a chave **anon / publishable** para `config.js`. Faz commit e push.
 4. **Contas:** em **Authentication → URL Configuration**, põe em **Site URL** o endereço da app no GitHub Pages. Se quiseres entrar sem confirmar o email, desliga **Confirm email** em **Authentication → Providers → Email**.
 5. **Função dos avisos:**
-   - Em **Edge Functions → Deploy a new function → Via Editor**, chama-lhe `lembretes` e cola `supabase/functions/lembretes/index.ts`.
+   - Em **Edge Functions → Deploy a new function → Via Editor**, chama-lhe `lembretes` (neste projeto ficou `quick-service`; o nome tem de coincidir com o URL em `cron.sql`) e cola `supabase/functions/lembretes/index.ts`.
    - Nos detalhes da função, desliga **Verify JWT** (a proteção é feita pelo `CRON_SECRET`).
 6. **Secrets:** em **Edge Functions → Secrets**, cria:
    - `VAPID_PUBLIC_KEY` e `VAPID_PRIVATE_KEY`: os valores que estão em `.env.local`
