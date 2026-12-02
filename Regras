@@ -1,0 +1,23 @@
+# AppNatal — Instruções do Projeto
+
+## Objetivo
+Aplicação para ajudar a maximizar o natal. Recordatórios a cada dia para resgatar recompensas de outras apps e uma lista de compras com imagem e link direto.
+
+## Ferramentas
+
+### 1. Recordatórios
+Recordatórios a cada dia para resgatar as recompensas
+
+### 2. Lista de prendas
+Criação de uma lista que contêm:
+- Nome do produto
+- Preço
+- Link
+- Check de compra feita ou não.
+
+## Regras de Desenvolvimento
+- Manter o código simples e legível.
+- Interface em Português (Portugal).
+- Aplicação compativel com IOS, Android e windows.
+- O registo tem de ser rápido: poucos toques por evento, utilizável em tablet ou telemóvel.
+- Antes de adicionar uma ferramenta ou funcionalidade nova, confirmar com a equipa.

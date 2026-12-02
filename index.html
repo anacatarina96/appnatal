@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AppNatal</title>
+<meta name="theme-color" content="#b3122e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AppNatal">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* VOICE: caloroso e prático — uma lista de afazeres de dezembro, rápida de tocar.
+   IDEA: um calendário do advento — cada dia abre-se uma folha com os prémios a resgatar.
+   PICTURE: a própria lista do dia, com um anel de progresso e a contagem para o Natal no topo vermelho.
+   COLOUR and TYPE: vermelho-natal dominante, verde-pinheiro de apoio, dourado como acento; Young Serif + Figtree.
+   LAYOUT: faixa vermelha com contagem, separadores fixos, lista numa coluna; formulário curto no fim. */
+:root{color-scheme:light dark;--bg:#fbf8f4;--card:#fff;--ink:#2a1418;--mute:#76605f;--line:#ecdfdb;--red:#b3122e;--red2:#8d0d23;--pine:#1f5a41;--gold:#e8b13a;--sel:#b3122e;--warn:#fff4d6}
+@media(prefers-color-scheme:dark){:root{--bg:#170b0e;--card:#24131a;--ink:#f6ece8;--mute:#bba7a6;--line:#3b2229;--red2:#7a0b1e;--pine:#3f9d70;--sel:#ff6b80;--warn:#3a2a0c}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px,env(safe-area-inset-left))}
+header{background:linear-gradient(160deg,var(--red),var(--red2));color:#fff;padding:calc(24px + env(safe-area-inset-top)) 0 24px}
+.top{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(34px,6vw,48px)}
+.sub{opacity:.85;margin:6px 0 0}
+.count{display:flex;align-items:center;gap:14px}
+.ring{width:88px;height:88px;flex:none}
+.ring circle{fill:none;stroke-width:9}
+.ring .bgc{stroke:rgba(255,255,255,.22)}.ring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset .5s}
+.ring text{fill:#fff;font:700 20px Figtree,sans-serif;text-anchor:middle}
+.days{font-family:"Young Serif",serif;font-size:40px;line-height:1}
+.days small{display:block;font:14px Figtree,sans-serif;opacity:.85}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px}
+nav button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font:600 15px Figtree,sans-serif;padding:12px 4px;min-height:52px;cursor:pointer}
+nav button[aria-selected=true]{color:var(--sel);border-color:var(--sel)}
+main{padding:22px 0 calc(60px + env(safe-area-inset-bottom))}
+h2{font-size:28px;margin:4px 0}
+.lead{color:var(--mute);margin:0 0 16px}
+.note{background:var(--warn);border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:15px}
+ul.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:64px}
+.row.done{opacity:.6}.row.done .nm{text-decoration:line-through}
+.tick{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--pine);background:none;cursor:pointer;display:grid;place-items:center;color:#fff;padding:0}
+.done .tick{background:var(--pine)}
+.tick svg{width:22px;height:22px;opacity:0}.done .tick svg{opacity:1}
+.info{flex:1;cursor:pointer}
+.nm{font-weight:700;overflow-wrap:anywhere}
+.meta{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--pine);margin-right:6px}
+.price{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.thumb{flex:none;width:54px;height:54px;border-radius:10px;object-fit:cover;background:var(--line);display:grid;place-items:center;font:20px "Young Serif",serif;color:var(--mute)}
+.act{display:flex;gap:6px;flex:none}
+a.go,.ed{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 12px;border-radius:10px;font:600 14px Figtree,sans-serif;text-decoration:none;cursor:pointer;border:0}
+a.go{background:var(--red);color:#fff}
+.ed{background:none;color:var(--mute);border:1px solid var(--line)}
+.empty{text-align:center;color:var(--mute);padding:28px 10px;border:2px dashed var(--line);border-radius:14px}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.sum div{flex:1 1 140px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.sum b{display:block;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum span{color:var(--mute);font-size:14px}
+.card{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.card h3{grid-column:1/-1;margin:0;font-size:18px}
+.card p{grid-column:1/-1;margin:0}
+.full{grid-column:1/-1}
+label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
+input,select{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,.info:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{font:700 16px Figtree,sans-serif;min-height:48px;border-radius:12px;border:0;background:var(--pine);color:#fff;cursor:pointer;padding:0 18px}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn.del{background:none;color:var(--sel);border:1px solid var(--line);margin-right:auto}
+.btn:disabled{opacity:.5;cursor:default}
+.chips{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:600 14px Figtree,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:0 14px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.msg{color:var(--mute);font-size:15px}
+ol.how{grid-column:1/-1;margin:0;padding-left:20px;color:var(--mute);font-size:15px}
+dialog{border:0;border-radius:18px;background:var(--card);color:var(--ink);padding:18px;width:min(520px,94vw)}
+dialog::backdrop{background:rgba(20,5,8,.5)}
+dialog form{display:grid;gap:10px}
+dialog h3{margin:0;font-size:18px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2a1418;color:#fff;border-radius:12px;padding:8px 8px 8px 16px;display:none;align-items:center;gap:10px;z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+#toast button{background:none;border:0;color:var(--gold);font:700 15px Figtree,sans-serif;min-height:40px;padding:0 10px;cursor:pointer}
+[hidden]{display:none!important}
+@media(max-width:600px){.card{grid-template-columns:minmax(0,1fr)}.ring{width:72px;height:72px}.row{gap:10px}.ed{padding:0 8px}}
+@media(prefers-reduced-motion:reduce){.ring .fg{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div><h1>AppNatal</h1><p class="sub" id="hoje">Prémios de hoje e prendas de Natal</p></div>
+  <div class="count">
+    <svg class="ring" viewBox="0 0 100 100" aria-label="Progresso de hoje"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fg" id="arc" cx="50" cy="50" r="42" transform="rotate(-90 50 50)" stroke-dasharray="263.9" stroke-dashoffset="263.9"/><text x="50" y="57" id="pct">0/0</text></svg>
+    <div class="days" id="days">–<small>dias para o Natal</small></div>
+  </div>
+</div></header>
+<nav><div class="wrap" role="tablist">
+  <button role="tab" id="t-hoje" aria-selected="true">Hoje</button>
+  <button role="tab" id="t-prendas" aria-selected="false">Prendas</button>
+  <button role="tab" id="t-conta" aria-selected="false">Conta e avisos</button>
+</div></nav>
+<main class="wrap">
+  <p class="note" id="aviso" hidden></p>
+
+  <section id="v-hoje">
+    <h2>Resgatar hoje</h2>
+    <p class="lead">Toca no círculo quando resgatares o prémio. A lista volta a abrir todos os dias à meia-noite.</p>
+    <ul class="list" id="l-apps"><li class="empty">A carregar…</li></ul>
+    <form class="card" id="f-app">
+      <h3>Adicionar app</h3>
+      <div class="chips" id="cats"></div>
+      <label class="full">Nome da app<input id="a-nome" required placeholder="Ex.: Continente, Revolut, Zara" autocomplete="off"></label>
+      <label>Link (opcional)<input id="a-link" inputmode="url" placeholder="continente.pt" autocomplete="off"></label>
+      <label>Nota (opcional)<input id="a-nota" placeholder="Ex.: rodar a roleta" autocomplete="off"></label>
+      <button class="btn full">Adicionar</button>
+    </form>
+  </section>
+
+  <section id="v-prendas" hidden>
+    <h2>Lista de prendas</h2>
+    <p class="lead">Toca no círculo quando a prenda estiver comprada.</p>
+    <div class="sum" id="sum"></div>
+    <ul class="list" id="l-gifts"></ul>
+    <form class="card" id="f-gift">
+      <h3>Adicionar prenda</h3>
+      <label class="full">Nome do produto<input id="g-nome" required placeholder="Ex.: Camisola de lã para a avó" autocomplete="off"></label>
+      <label>Preço (€)<input id="g-preco" inputmode="decimal" placeholder="24,99" autocomplete="off"></label>
+      <label>Link<input id="g-link" inputmode="url" placeholder="loja.pt/produto" autocomplete="off"></label>
+      <label class="full">Imagem (opcional)<input id="g-foto" type="file" accept="image/*"></label>
+      <button class="btn full">Adicionar</button>
+    </form>
+  </section>
+
+  <section id="v-conta" hidden>
+    <h2>Conta e avisos</h2>
+    <p class="lead">Com conta, as listas ficam iguais no telemóvel e no computador e recebes o aviso diário.</p>
+    <form class="card" id="f-login">
+      <h3>Entrar</h3>
+      <p class="msg" id="sync-off" hidden>A sincronização ainda não está configurada. Por agora, os dados ficam só neste aparelho.</p>
+      <label>Email<input id="l-email" type="email" autocomplete="email" required></label>
+      <label>Palavra-passe<input id="l-pass" type="password" autocomplete="current-password" minlength="6" required></label>
+      <button class="btn" id="b-entrar">Entrar</button>
+      <button class="btn ghost" type="button" id="b-criar">Criar conta</button>
+      <p class="msg" id="login-msg"></p>
+    </form>
+    <div class="card" id="c-sessao" hidden>
+      <h3>Sessão iniciada</h3>
+      <p id="s-email"></p>
+      <button class="btn ghost full" id="b-sair">Sair</button>
+    </div>
+    <div class="card">
+      <h3>Aviso diário</h3>
+      <label>Hora do aviso<select id="hora"></select></label>
+      <button class="btn" id="b-push" type="button">Ativar avisos</button>
+      <p class="msg" id="push-msg">Recebes uma notificação por dia com os prémios que ainda faltam resgatar.</p>
+    </div>
+    <div class="card">
+      <h3>Instalar a app</h3>
+      <ol class="how">
+        <li><b>iPhone/iPad:</b> abre no Safari → botão Partilhar → “Adicionar ao ecrã principal”. Depois abre a app pelo ícone para ativar os avisos.</li>
+        <li><b>Android:</b> no Chrome → menu ⋮ → “Instalar app”.</li>
+        <li><b>Windows:</b> no Edge ou Chrome → ícone de instalar na barra de endereço.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+<dialog id="dlg"><form id="f-ed" method="dialog"></form></dialog>
+<div id="toast" role="status"><span id="toast-t"></span><button id="toast-u">Anular</button></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
