@@ -10,7 +10,7 @@ select cron.schedule(
   '0 * * * *',
   $$
   select net.http_post(
-    url     := 'https://O-TEU-PROJETO.supabase.co/functions/v1/lembretes',
+    url     := 'https://iwauohvhbmstcfqcfevk.supabase.co/functions/v1/lembretes',
     headers := '{"Content-Type": "application/json", "x-cron-secret": "O-TEU-SEGREDO"}'::jsonb,
     body    := '{}'::jsonb
   );
